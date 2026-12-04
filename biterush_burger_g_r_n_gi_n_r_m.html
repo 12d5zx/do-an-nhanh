@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiteRush | Burger & Gà Rán Giòn Rụm - Giao Siêu Tốc 20 Phút</title>
+
+    <!-- Google Fonts: Be Vietnam Pro & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,600;0,700;0,800;0,900;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Cấu hình Tailwind mở rộng bảng màu & font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        chili: {
+                            light: '#FFEBEB',
+                            DEFAULT: '#FF3B30',
+                            dark: '#D9261C'
+                        },
+                        cheese: {
+                            light: '#FFF8E1',
+                            DEFAULT: '#FFB800',
+                            dark: '#E09F00'
+                        },
+                        flame: {
+                            light: '#FFF0E5',
+                            DEFAULT: '#FF6B00',
+                            dark: '#E05A00'
+                        },
+                        warmbg: '#FFFDF8',
+                        charcoal: '#1E1B18'
+                    },
+                    animation: {
+                        'float': 'float 3.8s ease-in-out infinite',
+                        'float-slow': 'float 5s ease-in-out 1s infinite',
+                        'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(1.5deg)' },
+                        },
+                        pop: {
+                            '0%': { transform: 'scale(0.88)', opacity: '0.4' },
+                            '70%': { transform: 'scale(1.04)' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tùy chỉnh thanh cuộn năng động */
+        ::-webkit-scrollbar {
+            width: 9px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF8E1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF3B30;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF6B00;
+        }
+
+        /* Hiệu ứng nút bấm nảy hiện đại */
+        .rush-btn {
+            transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .rush-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+        }
+        .rush-btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Đổ bóng thẻ món ăn */
+        .card-shadow {
+            box-shadow: 0 12px 28px -8px rgba(30, 27, 24, 0.08), 0 4px 10px -4px rgba(255, 59, 48, 0.06);
+        }
+
+        /* Nền họa tiết caro mờ */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(255, 107, 0, 0.14) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="bg-warmbg text-charcoal font-sans antialiased selection:bg-chili selection:text-white overflow-x-hidden">
+
+    <!-- ========================================== -->
+    <!-- 1. THANH ĐIỀU HƯỚNG DÍNH (STICKY NAVBAR)   -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-40 bg-warmbg/95 backdrop-blur-md border-b border-charcoal/10">
+        <!-- Dải thông báo mã giảm giá trên cùng -->
+        <div class="bg-charcoal text-warmbg text-xs sm:text-sm py-2 px-4 text-center font-semibold">
+            🔥 Nhập mã <span class="bg-cheese text-charcoal font-extrabold px-2 py-0.5 rounded mx-1">BITERUSH30</span> giảm ngay <span class="text-cheese font-bold">30%</span> cho đơn đầu tiên • Freeship đơn từ 150.000₫!
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 sm:h-20 gap-3">
+                <!-- Logo Thương Hiệu -->
+                <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-chili via-flame to-cheese flex items-center justify-center text-white shadow-lg shadow-chili/30 group-hover:rotate-6 transition-transform">
+                        <i class="fa-solid fa-burger text-xl sm:text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-black text-2xl sm:text-3xl tracking-tight text-charcoal leading-none block">
+                            Bite<span class="text-chili">Rush</span>
+                        </span>
+                        <span class="text-[10px] sm:text-xs font-bold text-flame uppercase tracking-widest">
+                            Burger & Gà Giòn
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Liên kết điều hướng Desktop -->
+                <nav class="hidden lg:flex items-center gap-7 font-display font-bold text-sm text-charcoal/85">
+                    <a href="#menu" class="hover:text-chili transition-colors py-2">Thực Đơn</a>
+                    <a href="#flash-deals" class="hover:text-flame transition-colors py-2 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-chili animate-ping"></span>
+                        Combo Hot
+                    </a>
+                    <a href="#burger-builder" class="hover:text-chili transition-colors py-2">Tự Mix Burger</a>
+                    <a href="#promo-footer" class="hover:text-flame transition-colors py-2">Ưu Đãi</a>
+                </nav>
+
+                <!-- Thanh tìm kiếm nhanh trên Navbar -->
+                <div class="hidden md:flex items-center flex-1 max-w-xs relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-charcoal/40 text-sm"></i>
+                    <input type="text" id="navbar-search" oninput="syncSearch(this.value)" placeholder="Tìm burger, gà rán, khoai..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-charcoal/5 border border-transparent focus:border-chili focus:bg-white outline-none text-sm font-medium transition-all">
+                </div>
+
+                <!-- Nút Giỏ Hàng & Menu Mobile -->
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <!-- Nút theo dõi đơn hàng nếu đã đặt -->
+                    <button id="header-track-btn" onclick="openOrderStatusModal()" class="hidden rush-btn px-3.5 py-2.5 rounded-full bg-cheese-light border border-cheese text-charcoal font-bold text-xs sm:text-sm items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-ping"></span>
+                        <span class="hidden sm:inline">Đơn của bạn</span>
+                    </button>
+
+                    <!-- Nút Giỏ Hàng -->
+                    <button onclick="toggleCart(true)" class="rush-btn relative flex items-center gap-2.5 bg-chili hover:bg-chili-dark text-white font-display font-bold px-4 sm:px-5 py-2.5 sm:py-3 rounded-full shadow-lg shadow-chili/30">
+                        <i class="fa-solid fa-bag-shopping text-base sm:text-lg"></i>
+                        <span class="hidden sm:inline text-sm">Giỏ Hàng</span>
+                        <span id="cart-badge" class="bg-cheese text-charcoal text-xs font-black w-6 h-6 rounded-full flex items-center justify-center shadow-sm">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Nút Hamburger Mobile -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden w-11 h-11 rounded-2xl bg-charcoal/5 hover:bg-cheese-light text-charcoal flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu & Tìm kiếm Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-charcoal/10 px-4 pt-3 pb-5 space-y-3 shadow-xl">
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-charcoal/40 text-sm"></i>
+                <input type="text" id="mobile-search" oninput="syncSearch(this.value)" placeholder="Tìm món ăn yêu thích..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-warmbg border border-charcoal/15 focus:border-chili outline-none text-sm font-medium">
+            </div>
+            <div class="grid grid-cols-2 gap-2 font-display font-bold text-sm">
+                <a href="#menu" onclick="toggleMobileMenu()" class="p-3 rounded-xl bg-warmbg hover:bg-chili-light text-charcoal">🍔 Thực Đơn</a>
+                <a href="#flash-deals" onclick="toggleMobileMenu()" class="p-3 rounded-xl bg-warmbg hover:bg-flame-light text-charcoal">⚡ Combo Hot</a>
+                <a href="#burger-builder" onclick="toggleMobileMenu()" class="p-3 rounded-xl bg-warmbg hover:bg-cheese-light text-charcoal">🛠️ Tự Mix Burger</a>
+                <a href="#promo-footer" onclick="toggleMobileMenu()" class="p-3 rounded-xl bg-warmbg hover:bg-chili-light text-charcoal">🎁 Ưu Đãi</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 2. HERO BANNER NĂNG ĐỘNG & MINH HỌA SVG    -->
+    <!-- ========================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-warmbg via-cheese-light/60 to-flame-light/70 pt-8 pb-16 lg:pt-14 lg:pb-24 border-b border-charcoal/5">
+        <!-- Họa tiết nền năng lượng -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-cheese/25 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-chili/15 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Nội dung bên trái -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <!-- Huy hiệu tốc độ & khuyến mãi -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-chili text-white font-display font-bold text-xs sm:text-sm shadow-md shadow-chili/25">
+                            <i class="fa-solid fa-bolt text-cheese"></i>
+                            Giao Siêu Tốc 20 Phút
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cheese text-charcoal font-display font-extrabold text-xs sm:text-sm shadow-sm">
+                            🎉 Giảm 30% Đơn Đầu Tiên
+                        </span>
+                    </div>
+
+                    <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.12] tracking-tight text-charcoal">
+                        Cắn Một Miếng <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-chili via-flame to-cheese-dark">
+                            Bùng Nổ Vị Giác
+                        </span> <br class="hidden sm:inline">
+                        Nóng Giòn Tức Thì!
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-charcoal/75 font-medium max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Thịt bò Úc nướng lửa hồng mọng nước, phô mai Cheddar tan chảy béo ngậy cùng gà rán giòn rụm tẩm gia vị độc quyền. Chế biến ngay khi bạn đặt!
+                    </p>
+
+                    <!-- Nút hành động chính -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="rush-btn w-full sm:w-auto px-8 py-4 rounded-2xl bg-chili hover:bg-chili-dark text-white font-display font-extrabold text-base sm:text-lg shadow-xl shadow-chili/30 flex items-center justify-center gap-2.5">
+                            <span>Đặt Ngay Nóng Hổi</span>
+                            <i class="fa-solid fa-fire text-cheese"></i>
+                        </a>
+                        <a href="#burger-builder" class="rush-btn w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-cheese-light text-charcoal border-2 border-charcoal font-display font-extrabold text-base sm:text-lg shadow-md flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-layer-group text-flame"></i>
+                            <span>Tự Tạo Burger</span>
+                        </a>
+                    </div>
+
+                    <!-- Cam kết dịch vụ -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-4 max-w-lg mx-auto lg:mx-0 border-t border-charcoal/10">
+                        <div>
+                            <div class="font-display font-black text-xl sm:text-2xl text-chili">100%</div>
+                            <div class="text-xs font-bold text-charcoal/65">Bò Tươi Nướng Lửa</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-black text-xl sm:text-2xl text-flame">20 Phút</div>
+                            <div class="text-xs font-bold text-charcoal/65">Cam Kết Giao Nóng</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-black text-xl sm:text-2xl text-cheese-dark">4.9/5★</div>
+                            <div class="text-xs font-bold text-charcoal/65">12.000+ Đánh Giá</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hình minh họa SVG Burger Khổng Lồ Nhiều Tầng Sống Động -->
+                <div class="lg:col-span-5 flex justify-center relative">
+                    <div class="relative w-80 h-80 sm:w-[420px] sm:h-[420px] flex items-center justify-center">
+                        <!-- Vòng tròn năng lượng phía sau -->
+                        <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-chili via-flame to-cheese opacity-90 shadow-2xl"></div>
+                        <div class="absolute inset-8 rounded-full border-4 border-dashed border-white/40 animate-spin" style="animation-duration: 28s;"></div>
+
+                        <!-- Thẻ nổi xung quanh Burger -->
+                        <div class="absolute -top-1 left-2 sm:left-4 bg-white px-3.5 py-2 rounded-2xl shadow-xl border-2 border-cheese flex items-center gap-2 animate-float z-20">
+                            <span class="text-xl">🧀</span>
+                            <div class="text-left">
+                                <div class="font-display font-extrabold text-xs text-charcoal">Phô Mai Cheddar</div>
+                                <div class="text-[10px] font-bold text-flame">Tan chảy gấp đôi</div>
+                            </div>
+                        </div>
+
+                        <div class="absolute bottom-6 -right-2 sm:right-0 bg-charcoal text-white px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 animate-float-slow z-20">
+                            <span class="text-xl">🥩</span>
+                            <div class="text-left">
+                                <div class="font-display font-extrabold text-xs text-cheese">Double Beef</div>
+                                <div class="text-[10px] text-white/80">Nướng lửa hồng 100%</div>
+                            </div>
+                        </div>
+
+                        <!-- SVG Burger Khổng Lồ Nhiều Tầng -->
+                        <svg class="w-72 h-72 sm:w-96 sm:h-96 relative z-10 drop-shadow-2xl animate-float" viewBox="0 0 360 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Đổ bóng dưới đáy -->
+                            <ellipse cx="180" cy="316" rx="115" ry="14" fill="#1E1B18" fill-opacity="0.28"/>
+
+                            <!-- Đế bánh dưới -->
+                            <path d="M72 262 H288 C288 286 270 298 245 298 H115 C90 298 72 286 72 262 Z" fill="#E08E36"/>
+                            <path d="M72 262 H288 V270 H72 Z" fill="#F4A950"/>
+
+                            <!-- Lớp thịt bò nướng tầng 1 -->
+                            <rect x="64" y="230" width="232" height="32" rx="16" fill="#4E2719"/>
+                            <path d="M85 236 L105 256 M135 236 L155 256 M185 236 L205 256 M235 236 L255 256" stroke="#2D140C" stroke-width="4" stroke-linecap="round"/>
+
+                            <!-- Lớp phô mai Cheddar tan chảy tầng 1 -->
+                            <path d="M66 226 H294 L276 250 L254 232 L222 256 L192 232 L162 254 L130 232 L98 250 L66 226 Z" fill="#FFB800"/>
+
+                            <!-- Lớp thịt bò nướng tầng 2 -->
+                            <rect x="68" y="196" width="224" height="30" rx="15" fill="#5C2E1E"/>
+                            <path d="M95 202 L112 220 M150 202 L167 220 M205 202 L222 220 M250 202 L267 220" stroke="#36180E" stroke-width="4" stroke-linecap="round"/>
+
+                            <!-- Thịt xông khói giòn (Bacon) -->
+                            <path d="M62 186 Q95 174 130 186 T198 186 T266 186 T300 186 L296 198 Q262 198 228 198 T160 198 T92 198 T60 196 Z" fill="#C92A2A"/>
+                            <path d="M72 190 Q105 182 138 190 T204 190 T270 190" stroke="#FFA8A8" stroke-width="3" stroke-linecap="round"/>
+
+                            <!-- Phô mai tan chảy tầng 2 -->
+                            <path d="M70 176 H290 L265 198 L235 180 L195 204 L160 180 L122 200 L90 180 L70 176 Z" fill="#FFD43B"/>
+
+                            <!-- Lát cà chua đỏ mọng -->
+                            <rect x="76" y="158" width="98" height="16" rx="8" fill="#FF3B30"/>
+                            <rect x="186" y="158" width="98" height="16" rx="8" fill="#FF3B30"/>
+                            <rect x="86" y="162" width="78" height="6" rx="3" fill="#FF8787"/>
+                            <rect x="196" y="162" width="78" height="6" rx="3" fill="#FF8787"/>
+
+                            <!-- Rau xà lách xoăn xanh giòn -->
+                            <path d="M58 148 Q75 134 92 148 Q110 162 128 148 Q146 134 164 148 Q182 162 200 148 Q218 134 236 148 Q254 162 272 148 Q290 134 304 148 Q294 164 274 160 Q254 170 234 158 Q214 168 194 158 Q174 170 154 158 Q134 168 114 158 Q94 168 74 158 Q62 162 58 148 Z" fill="#40C057"/>
+
+                            <!-- Vỏ bánh trên (Crown Bun) -->
+                            <path d="M72 138 C72 72 120 44 180 44 C240 44 288 72 288 138 Z" fill="#F59F45"/>
+                            <!-- Ánh bóng vỏ bánh -->
+                            <path d="M104 82 C124 62 156 56 188 58" stroke="#FFC078" stroke-width="8" stroke-linecap="round" opacity="0.75"/>
+
+                            <!-- Hạt mè vàng rắc trên vỏ bánh -->
+                            <g fill="#FFF8E1">
+                                <ellipse cx="135" cy="76" rx="6" ry="3" transform="rotate(-25 135 76)"/>
+                                <ellipse cx="172" cy="68" rx="6" ry="3" transform="rotate(10 172 68)"/>
+                                <ellipse cx="212" cy="75" rx="6" ry="3" transform="rotate(28 212 75)"/>
+                                <ellipse cx="112" cy="102" rx="6" ry="3" transform="rotate(-35 112 102)"/>
+                                <ellipse cx="154" cy="95" rx="6" ry="3" transform="rotate(-12 154 95)"/>
+                                <ellipse cx="195" cy="96" rx="6" ry="3" transform="rotate(18 195 96)"/>
+                                <ellipse cx="238" cy="104" rx="6" ry="3" transform="rotate(35 238 104)"/>
+                                <ellipse cx="132" cy="118" rx="6" ry="3" transform="rotate(-15 132 118)"/>
+                                <ellipse cx="180" cy="116" rx="6" ry="3" transform="rotate(5 180 116)"/>
+                                <ellipse cx="222" cy="120" rx="6" ry="3" transform="rotate(22 222 120)"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. COMBO SIÊU TIẾT KIỆM (FLASH DEALS)      -->
+    <!-- ========================================== -->
+    <section id="flash-deals" class="py-14 sm:py-20 bg-charcoal text-warmbg relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Header & Đồng Hồ Đếm Ngược -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-chili text-white font-display font-extrabold text-xs uppercase tracking-wider mb-3">
+                        <i class="fa-solid fa-bolt text-cheese animate-bounce"></i>
+                        <span>Flash Deals Hôm Nay</span>
+                    </div>
+                    <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white">
+                        Combo Siêu Tiết Kiệm
+                    </h2>
+                </div>
+
+                <!-- Bộ đếm ngược thời gian thực -->
+                <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-white/15 self-start md:self-auto">
+                    <span class="text-xs sm:text-sm font-bold text-cheese uppercase tracking-wider">Kết thúc sau:</span>
+                    <div class="flex items-center gap-1.5 font-display font-black text-lg sm:text-2xl">
+                        <span id="timer-hours" class="bg-chili text-white px-2.5 py-1 rounded-lg">02</span>
+                        <span class="text-cheese">:</span>
+                        <span id="timer-minutes" class="bg-chili text-white px-2.5 py-1 rounded-lg">45</span>
+                        <span class="text-cheese">:</span>
+                        <span id="timer-seconds" class="bg-chili text-white px-2.5 py-1 rounded-lg">19</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Thẻ Combo Hot -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Combo 1 -->
+                <div class="bg-white text-charcoal rounded-3xl p-6 relative overflow-hidden flex flex-col justify-between group hover:-translate-y-1.5 transition-all duration-300 shadow-2xl">
+                    <div class="absolute top-4 right-4 bg-chili text-white font-display font-extrabold text-xs px-3 py-1 rounded-full">
+                        -32%
+                    </div>
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-cheese-light flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+                            🍔🍟🥤
+                        </div>
+                        <span class="text-xs font-extrabold text-flame uppercase tracking-wider">Độc Tôn Cực Đã</span>
+                        <h3 class="font-display font-black text-2xl mt-1 mb-2">Combo Bò Phô Mai King</h3>
+                        <p class="text-sm text-charcoal/70 font-medium mb-5">
+                            1 Burger Bò Phô Mai Đôi + 1 Khoai Tây Lắc Phô Mai (L) + 1 Coca-Cola Tươi Mát Lạnh.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-charcoal/10 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs line-through text-charcoal/45 font-bold">115.000₫</span>
+                            <div class="font-display font-black text-2xl text-chili">79.000₫</div>
+                        </div>
+                        <button onclick="quickAddItem('combo-1', 'Combo Bò Phô Mai King', 79000, '🍔', '1 Burger Bò Đôi + Khoai L + Coca')" class="rush-btn px-5 py-3 rounded-xl bg-charcoal hover:bg-chili text-white font-display font-bold text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Thêm Nhanh</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Combo 2 -->
+                <div class="bg-gradient-to-br from-chili to-flame text-white rounded-3xl p-6 relative overflow-hidden flex flex-col justify-between group hover:-translate-y-1.5 transition-all duration-300 shadow-2xl ring-4 ring-cheese">
+                    <div class="absolute top-4 right-4 bg-cheese text-charcoal font-display font-black text-xs px-3 py-1 rounded-full">
+                        BÁN CHẠY #1
+                    </div>
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+                            🍗🍗🥤
+                        </div>
+                        <span class="text-xs font-extrabold text-cheese uppercase tracking-wider">Cặp Đôi Giòn Rụm</span>
+                        <h3 class="font-display font-black text-2xl mt-1 mb-2">Combo Gà Giòn Đôi Bạn</h3>
+                        <p class="text-sm text-white/90 font-medium mb-5">
+                            4 Miếng Gà Giòn Cay/Không Cay + 1 Khoai Tây Chiên Cỡ Đại + 2 Sốt Phô Mai & 2 Nước Ngọt.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/20 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs line-through text-white/65 font-bold">195.000₫</span>
+                            <div class="font-display font-black text-2xl text-cheese">139.000₫</div>
+                        </div>
+                        <button onclick="quickAddItem('combo-2', 'Combo Gà Giòn Đôi Bạn', 139000, '🍗', '4 Gà Giòn + Khoai Đại + 2 Nước')" class="rush-btn px-5 py-3 rounded-xl bg-cheese hover:bg-white text-charcoal font-display font-extrabold text-sm flex items-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Thêm Nhanh</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Combo 3 -->
+                <div class="bg-white text-charcoal rounded-3xl p-6 relative overflow-hidden flex flex-col justify-between group hover:-translate-y-1.5 transition-all duration-300 shadow-2xl">
+                    <div class="absolute top-4 right-4 bg-flame text-white font-display font-extrabold text-xs px-3 py-1 rounded-full">
+                        TIẾT KIỆM 70K
+                    </div>
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-chili-light flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+                            🎉🍔🍗
+                        </div>
+                        <span class="text-xs font-extrabold text-chili uppercase tracking-wider">Tiệc Nhóm 4 Người</span>
+                        <h3 class="font-display font-black text-2xl mt-1 mb-2">Đại Tiệc BiteRush Box</h3>
+                        <p class="text-sm text-charcoal/70 font-medium mb-5">
+                            2 Burger Bò Nướng + 4 Gà Rán Giòn + 6 Gà Viên Popcorn + 2 Khoai Tây + 4 Nước Ngọt.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-charcoal/10 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs line-through text-charcoal/45 font-bold">319.000₫</span>
+                            <div class="font-display font-black text-2xl text-chili">249.000₫</div>
+                        </div>
+                        <button onclick="quickAddItem('combo-3', 'Đại Tiệc BiteRush Box', 249000, '🎉', '2 Burger + 4 Gà + 6 Popcorn + 4 Nước')" class="rush-btn px-5 py-3 rounded-xl bg-charcoal hover:bg-chili text-white font-display font-bold text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Thêm Nhanh</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. THỰC ĐƠN ĐA DẠNG (LỌC & TÌM KIẾM)       -->
+    <!-- ========================================== -->
+    <section id="menu" class="py-16 sm:py-24 bg-grid-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-flame-light text-flame font-display font-extrabold text-xs uppercase tracking-wider mb-3">
+                    🔥 NÓNG HỔI MỚI RA LÒ
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-charcoal mb-3">
+                    Thực Đơn BiteRush
+                </h2>
+                <p class="text-charcoal/70 font-medium">
+                    Chọn danh mục hoặc gõ tên món ăn để tìm ngay hương vị khoái khẩu của bạn.
+                </p>
+            </div>
+
+            <!-- Thanh công cụ Lọc Danh Mục & Tìm Kiếm -->
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-4 mb-10 bg-white p-3 sm:p-4 rounded-3xl card-shadow border border-charcoal/5">
+                <!-- Các nút danh mục -->
+                <div id="category-tabs" class="flex flex-wrap items-center justify-center gap-2 w-full lg:w-auto">
+                    <button data-cat="all" class="cat-btn px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm bg-chili text-white shadow-md shadow-chili/25 transition-all">
+                        🍽️ Tất Cả
+                    </button>
+                    <button data-cat="burger" class="cat-btn px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm bg-warmbg hover:bg-cheese-light text-charcoal transition-all">
+                        🍔 Burger Bò & Gà
+                    </button>
+                    <button data-cat="chicken" class="cat-btn px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm bg-warmbg hover:bg-flame-light text-charcoal transition-all">
+                        🍗 Gà Rán Giòn
+                    </button>
+                    <button data-cat="sides" class="cat-btn px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm bg-warmbg hover:bg-cheese-light text-charcoal transition-all">
+                        🍟 Khoai & Món Phụ
+                    </button>
+                    <button data-cat="drinks" class="cat-btn px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm bg-warmbg hover:bg-chili-light text-charcoal transition-all">
+                        🥤 Đồ Uống & Tráng Miệng
+                    </button>
+                </div>
+
+                <!-- Ô tìm kiếm trong Menu -->
+                <div class="relative w-full lg:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-charcoal/40 text-sm"></i>
+                    <input type="text" id="menu-search-input" oninput="syncSearch(this.value)" placeholder="Tìm tên món ăn..." class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-warmbg border border-charcoal/15 focus:border-chili outline-none text-sm font-semibold">
+                    <button id="clear-search-btn" onclick="syncSearch('')" class="hidden absolute right-3 top-3 text-charcoal/40 hover:text-chili">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lưới hiển thị các thẻ món ăn -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Render động bằng JavaScript -->
+            </div>
+
+            <!-- Thông báo khi không tìm thấy món -->
+            <div id="empty-search-state" class="hidden text-center py-16 bg-white rounded-3xl card-shadow">
+                <div class="text-5xl mb-3">🔍</div>
+                <h3 class="font-display font-extrabold text-xl text-charcoal mb-1">Không tìm thấy món ăn phù hợp</h3>
+                <p class="text-sm text-charcoal/60 mb-4">Hãy thử tìm với từ khóa khác như "Bò", "Gà", "Phô mai" hoặc "Khoai" nhé!</p>
+                <button onclick="resetMenuFilters()" class="px-6 py-2.5 rounded-xl bg-chili text-white font-display font-bold text-sm">
+                    Xem Toàn Bộ Thực Đơn
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. XƯỞNG TỰ MIX BURGER KHỔNG LỒ            -->
+    <!-- ========================================== -->
+    <section id="burger-builder" class="py-16 sm:py-24 bg-gradient-to-b from-cheese-light/70 via-warmbg to-flame-light/50 border-y-2 border-cheese/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-charcoal text-cheese font-display font-extrabold text-xs uppercase tracking-wider mb-3">
+                    🛠️ CUSTOM BURGER STUDIO
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-charcoal mb-3">
+                    Xưởng Tự Mix Burger Khổng Lồ
+                </h2>
+                <p class="text-charcoal/75 font-medium">
+                    Trở thành bếp trưởng của riêng bạn! Tùy chọn vỏ bánh, số lớp thịt, phô mai, rau củ và sốt để nhìn chiếc burger xếp tầng trực tiếp.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Cột Trái: Khung Xem Trước SVG Burger Xếp Tầng Động -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 card-shadow border-2 border-cheese/40 lg:sticky lg:top-24">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-3 py-1 rounded-lg bg-chili-light text-chili font-display font-extrabold text-xs uppercase">
+                            <i class="fa-solid fa-eye mr-1"></i> Mô Phỏng Trực Tiếp
+                        </span>
+                        <button onclick="resetBurgerBuilder()" class="text-xs font-bold text-charcoal/60 hover:text-chili flex items-center gap-1">
+                            <i class="fa-solid fa-rotate-left"></i> Đặt lại mặc định
+                        </button>
+                    </div>
+
+                    <!-- Khung chứa SVG Động -->
+                    <div class="w-full h-80 sm:h-96 rounded-2xl bg-gradient-to-b from-amber-50 to-orange-100/60 border border-cheese/30 flex items-center justify-center relative overflow-hidden">
+                        <svg id="builder-svg" class="w-72 h-80 sm:w-80 sm:h-96 transition-all duration-300" viewBox="0 0 340 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Các tầng bánh, thịt, phô mai, rau, sốt sẽ được render bằng JS theo thứ tự chuẩn -->
+                        </svg>
+                    </div>
+
+                    <!-- Tóm tắt thành phần đã chọn -->
+                    <div class="mt-5 bg-warmbg rounded-2xl p-4 border border-charcoal/10 space-y-2 text-xs sm:text-sm">
+                        <div class="flex justify-between gap-2">
+                            <span class="font-bold text-charcoal/60 shrink-0">Vỏ bánh:</span>
+                            <span id="build-summary-bun" class="font-extrabold text-charcoal text-right">Bánh Mè Truyền Thống</span>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="font-bold text-charcoal/60 shrink-0">Nhân chính:</span>
+                            <span id="build-summary-patty" class="font-extrabold text-chili text-right">1 Lớp Bò Nướng Lửa</span>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="font-bold text-charcoal/60 shrink-0">Topping & Rau:</span>
+                            <span id="build-summary-toppings" class="font-extrabold text-charcoal text-right">Phô mai Cheddar, Xà lách & Cà chua</span>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="font-bold text-charcoal/60 shrink-0">Sốt đặc biệt:</span>
+                            <span id="build-summary-sauce" class="font-extrabold text-flame text-right">Sốt Phô Mai Cay</span>
+                        </div>
+                    </div>
+
+                    <!-- Tổng giá & Nút thêm vào giỏ -->
+                    <div class="mt-5 flex items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold text-charcoal/55 block">Giá chiếc Burger của bạn</span>
+                            <span id="builder-total-price" class="font-display font-black text-2xl sm:text-3xl text-chili">65.000₫</span>
+                        </div>
+                        <button onclick="addCustomBurgerToCart()" class="rush-btn px-6 py-4 rounded-2xl bg-gradient-to-r from-chili to-flame text-white font-display font-extrabold text-sm sm:text-base shadow-lg shadow-chili/30 flex items-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>Thêm Vào Giỏ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cột Phải: Bảng Tùy Chọn 4 Bước -->
+                <div class="lg:col-span-7 space-y-6">
+                    
+                    <!-- Bước 1: Chọn Vỏ Bánh -->
+                    <div class="bg-white rounded-3xl p-6 card-shadow">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-8 h-8 rounded-xl bg-cheese text-charcoal font-display font-black flex items-center justify-center">1</span>
+                            <h3 class="font-display font-extrabold text-lg sm:text-xl text-charcoal">Chọn Loại Vỏ Bánh</h3>
+                        </div>
+                        <div id="bun-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <!-- Render JS -->
+                        </div>
+                    </div>
+
+                    <!-- Bước 2: Chọn Nhân Thịt -->
+                    <div class="bg-white rounded-3xl p-6 card-shadow">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-8 h-8 rounded-xl bg-chili text-white font-display font-black flex items-center justify-center">2</span>
+                            <h3 class="font-display font-extrabold text-lg sm:text-xl text-charcoal">Chọn Nhân Thịt Đậm Đà</h3>
+                        </div>
+                        <div id="patty-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <!-- Render JS -->
+                        </div>
+                    </div>
+
+                    <!-- Bước 3: Chọn Topping & Phô Mai (Chọn nhiều) -->
+                    <div class="bg-white rounded-3xl p-6 card-shadow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-xl bg-flame text-white font-display font-black flex items-center justify-center">3</span>
+                                <h3 class="font-display font-extrabold text-lg sm:text-xl text-charcoal">Thêm Phô Mai & Topping</h3>
+                            </div>
+                            <span class="text-xs font-bold text-charcoal/50">Chọn nhiều tùy thích</span>
+                        </div>
+                        <div id="burger-topping-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- Render JS -->
+                        </div>
+                    </div>
+
+                    <!-- Bước 4: Chọn Sốt Đặc Biệt -->
+                    <div class="bg-white rounded-3xl p-6 card-shadow">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-8 h-8 rounded-xl bg-charcoal text-cheese font-display font-black flex items-center justify-center">4</span>
+                            <h3 class="font-display font-extrabold text-lg sm:text-xl text-charcoal">Chọn Sốt Đặc Biệt</h3>
+                        </div>
+                        <div id="sauce-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <!-- Render JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 6. FOOTER ĐẦY ĐỦ THÔNG TIN & CAM KẾT       -->
+    <!-- ========================================== -->
+    <footer id="promo-footer" class="bg-charcoal text-warmbg pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Dải Cam Kết Nổi Bật -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-12 border-b border-white/10">
+                <div class="flex items-center gap-4 bg-white/5 p-5 rounded-2xl border border-white/10">
+                    <div class="w-12 h-12 rounded-xl bg-chili text-white flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-extrabold text-base text-white">Cam Kết Nóng Giòn</h4>
+                        <p class="text-xs text-warmbg/70 mt-0.5">Hộp giữ nhiệt chuyên dụng, gà vẫn giòn tan khi tới tay.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 bg-white/5 p-5 rounded-2xl border border-white/10">
+                    <div class="w-12 h-12 rounded-xl bg-cheese text-charcoal flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-extrabold text-base text-white">Giao Siêu Tốc 20 Phút</h4>
+                        <p class="text-xs text-warmbg/70 mt-0.5">Miễn phí vận chuyển cho mọi đơn hàng từ 150.000₫.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 bg-white/5 p-5 rounded-2xl border border-white/10">
+                    <div class="w-12 h-12 rounded-xl bg-flame text-white flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-extrabold text-base text-white">Nguyên Liệu Chuẩn Sạch</h4>
+                        <p class="text-xs text-warmbg/70 mt-0.5">100% thịt bò & gà tươi kiểm định mỗi sáng sớm.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nội dung chính Footer -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 py-12">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-chili flex items-center justify-center text-white">
+                            <i class="fa-solid fa-burger text-lg"></i>
+                        </div>
+                        <span class="font-display font-black text-2xl text-white">Bite<span class="text-cheese">Rush</span></span>
+                    </div>
+                    <p class="text-sm text-warmbg/70 leading-relaxed">
+                        Hệ thống Burger nướng lửa & Gà rán giòn rụm thế hệ mới. Nhanh hơn, đậm đà hơn và bùng nổ năng lượng hơn!
+                    </p>
+                    <div class="flex gap-3 pt-1">
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-chili flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-flame flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-cheese hover:text-charcoal flex items-center justify-center transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-extrabold text-base text-cheese uppercase tracking-wider mb-4">Thực Đơn Hot</h4>
+                    <ul class="space-y-2.5 text-sm text-warmbg/75">
+                        <li><a href="#menu" class="hover:text-white transition-colors">Burger Bò Nướng Phô Mai</a></li>
+                        <li><a href="#menu" class="hover:text-white transition-colors">Gà Rán Giòn Cay Hàn Quốc</a></li>
+                        <li><a href="#burger-builder" class="hover:text-white transition-colors">Tự Mix Burger Khổng Lồ</a></li>
+                        <li><a href="#flash-deals" class="hover:text-white transition-colors">Combo Nhóm Siêu Tiết Kiệm</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-extrabold text-base text-cheese uppercase tracking-wider mb-4">Giờ Mở Cửa</h4>
+                    <ul class="space-y-2.5 text-sm text-warmbg/75">
+                        <li class="flex justify-between"><span>Thứ 2 - Thứ 6:</span> <span class="font-bold text-white">09:00 - 23:00</span></li>
+                        <li class="flex justify-between"><span>Thứ 7 - Chủ Nhật:</span> <span class="font-bold text-white">08:30 - 23:30</span></li>
+                        <li class="text-xs text-cheese pt-1">⚡ Phục vụ xuyên trưa & xuyên lễ</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-extrabold text-base text-cheese uppercase tracking-wider mb-4">Hotline Đặt Hàng</h4>
+                    <div class="bg-white/10 p-4 rounded-2xl border border-white/15">
+                        <div class="text-xs text-warmbg/70">Tổng đài miễn phí cước gọi:</div>
+                        <div class="font-display font-black text-2xl text-cheese mt-0.5">1900 8899</div>
+                        <div class="text-xs text-warmbg/70 mt-2">
+                            <i class="fa-solid fa-location-dot text-chili mr-1"></i>
+                            Hệ thống 18 chi nhánh tại Hà Nội & TP.HCM
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/10 text-center text-xs text-warmbg/50">
+                © 2026 BiteRush Fast Food Vietnam. Tất cả quyền được bảo lưu.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- 7. NGĂN KÉO GIỎ HÀNG (SLIDE-OVER DRAWER)   -->
+    <!-- ========================================== -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-charcoal/60 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-warmbg z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Header Giỏ Hàng -->
+        <div class="p-5 sm:p-6 bg-white border-b border-charcoal/10 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-chili-light text-chili flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-black text-xl text-charcoal">Giỏ Hàng Của Bạn</h3>
+                    <p id="cart-count-text" class="text-xs font-bold text-charcoal/55">0 món trong giỏ</p>
+                </div>
+            </div>
+            <button onclick="toggleCart(false)" class="w-10 h-10 rounded-full bg-warmbg hover:bg-chili-light text-charcoal flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Thanh tiến trình Freeship -->
+        <div class="bg-cheese-light/80 px-5 py-3 border-b border-cheese/30">
+            <div class="flex justify-between text-xs font-bold text-charcoal mb-1.5">
+                <span id="freeship-msg">Mua thêm 150.000₫ để được Freeship!</span>
+                <span id="freeship-percent">0%</span>
+            </div>
+            <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+                <div id="freeship-bar" class="h-full bg-gradient-to-r from-flame to-chili transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Danh sách món ăn trong giỏ -->
+        <div id="cart-items-list" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+            <!-- Render động bằng JS -->
+        </div>
+
+        <!-- Khu vực Mã giảm giá & Tổng kết tiền -->
+        <div class="p-5 sm:p-6 bg-white border-t border-charcoal/10 space-y-4">
+            <!-- Nhập mã giảm giá -->
+            <div>
+                <div class="flex gap-2">
+                    <input type="text" id="promo-code-input" placeholder="Nhập mã (VD: BITERUSH30)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-warmbg border border-charcoal/15 focus:border-chili outline-none text-xs sm:text-sm font-bold uppercase">
+                    <button onclick="applyPromoCode()" class="px-4 py-2.5 rounded-xl bg-charcoal hover:bg-flame text-white font-display font-bold text-xs sm:text-sm transition-colors">
+                        Áp Dụng
+                    </button>
+                </div>
+                <div id="promo-status-msg" class="hidden text-xs font-bold mt-1.5"></div>
+            </div>
+
+            <!-- Bảng tính tiền -->
+            <div class="space-y-1.5 text-xs sm:text-sm pt-1">
+                <div class="flex justify-between text-charcoal/70 font-semibold">
+                    <span>Tạm tính:</span>
+                    <span id="cart-subtotal">0₫</span>
+                </div>
+                <div id="discount-row" class="hidden justify-between text-green-600 font-bold">
+                    <span>Giảm giá (<span id="applied-code-label"></span>):</span>
+                    <span id="cart-discount">-0₫</span>
+                </div>
+                <div class="flex justify-between text-charcoal/70 font-semibold">
+                    <span>Phí giao hàng (Freeship ≥ 150k):</span>
+                    <span id="cart-shipping" class="font-bold text-charcoal">20.000₫</span>
+                </div>
+                <div class="flex justify-between items-center pt-2.5 border-t border-dashed border-charcoal/15">
+                    <span class="font-display font-extrabold text-base text-charcoal">Tổng cộng:</span>
+                    <span id="cart-total" class="font-display font-black text-2xl text-chili">0₫</span>
+                </div>
+            </div>
+
+            <button id="open-checkout-btn" onclick="openCheckoutModal()" disabled class="rush-btn w-full py-4 rounded-2xl bg-gradient-to-r from-chili to-flame text-white font-display font-extrabold text-base shadow-lg shadow-chili/30 flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed">
+                <span>Tiến Hành Đặt Hàng</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- 8. MODAL THANH TOÁN & THEO DÕI ĐƠN HÀNG    -->
+    <!-- ========================================== -->
+    
+    <!-- Modal Form Thanh Toán -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/65 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-cheese/40 animate-pop my-8">
+            <div class="flex justify-between items-center pb-4 border-b border-charcoal/10 mb-5">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-chili text-white flex items-center justify-center">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </span>
+                    <h3 class="font-display font-black text-xl sm:text-2xl text-charcoal">Thông Tin Giao Hàng</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="w-9 h-9 rounded-full bg-warmbg hover:bg-chili-light text-charcoal flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="checkout-form" onsubmit="submitOrder(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-charcoal uppercase mb-1">Họ và tên *</label>
+                        <input type="text" id="cust-name" required placeholder="Nguyễn Văn A" class="w-full px-4 py-3 rounded-xl bg-warmbg border border-charcoal/15 focus:border-chili outline-none text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-charcoal uppercase mb-1">Số điện thoại *</label>
+                        <input type="tel" id="cust-phone" required placeholder="0901 234 567" class="w-full px-4 py-3 rounded-xl bg-warmbg border border-charcoal/15 focus:border-chili outline-none text-sm font-semibold">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-charcoal uppercase mb-1">Địa chỉ nhận hàng *</label>
+                    <input type="text" id="cust-address" required placeholder="Số nhà, tên đường, phường/xã, quận/huyện..." class="w-full px-4 py-3 rounded-xl bg-warmbg border border-charcoal/15 focus:border-chili outline-none text-sm font-semibold">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-charcoal uppercase mb-1">Ghi chú cho bếp / shipper</label>
+                    <input type="text" id="cust-note" placeholder="Ví dụ: Thêm tương ớt, gọi trước khi giao..." class="w-full px-4 py-3 rounded-xl bg-warmbg border border-charcoal/15 focus:border-chili outline-none text-sm font-semibold">
+                </div>
+
+                <!-- Phương thức thanh toán -->
+                <div>
+                    <label class="block text-xs font-bold text-charcoal uppercase mb-2">Phương thức thanh toán</label>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="Tiền mặt (COD)" checked class="peer sr-only">
+                            <div class="p-3 rounded-xl border-2 border-charcoal/10 peer-checked:border-chili peer-checked:bg-chili-light/50 text-center transition-all">
+                                <div class="text-xl mb-1">💵</div>
+                                <div class="font-bold text-xs text-charcoal">Tiền mặt</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="Ví MoMo" class="peer sr-only">
+                            <div class="p-3 rounded-xl border-2 border-charcoal/10 peer-checked:border-chili peer-checked:bg-chili-light/50 text-center transition-all">
+                                <div class="text-xl mb-1">📱</div>
+                                <div class="font-bold text-xs text-charcoal">Ví MoMo</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="Thẻ Ngân Hàng" class="peer sr-only">
+                            <div class="p-3 rounded-xl border-2 border-charcoal/10 peer-checked:border-chili peer-checked:bg-chili-light/50 text-center transition-all">
+                                <div class="text-xl mb-1">💳</div>
+                                <div class="font-bold text-xs text-charcoal">Thẻ NH</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-cheese-light/70 p-4 rounded-2xl flex justify-between items-center">
+                    <span class="font-bold text-sm text-charcoal">Tổng thanh toán:</span>
+                    <span id="modal-pay-total" class="font-display font-black text-2xl text-chili">0₫</span>
+                </div>
+
+                <button type="submit" class="rush-btn w-full py-4 rounded-2xl bg-chili hover:bg-chili-dark text-white font-display font-extrabold text-base shadow-lg shadow-chili/30">
+                    Xác Nhận Đặt Đơn Ngay
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Xác Nhận Thành Công & Thanh Trạng Thái Theo Dõi Đơn Hàng -->
+    <div id="order-tracking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/65 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-cheese animate-pop text-center">
+            <div class="w-16 h-16 rounded-2xl bg-green-100 text-green-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <span class="px-3 py-1 rounded-full bg-cheese-light text-charcoal font-display font-extrabold text-xs">
+                MÃ ĐƠN: #<span id="order-code-display">BR8829</span>
+            </span>
+            <h3 class="font-display font-black text-2xl sm:text-3xl text-charcoal mt-2 mb-1">
+                Đặt Hàng Thành Công!
+            </h3>
+            <p id="order-customer-summary" class="text-xs sm:text-sm text-charcoal/70 font-medium mb-6">
+                Bếp BiteRush đã nhận đơn và đang nổi lửa chế biến cho bạn!
+            </p>
+
+            <!-- Thanh Trạng Thái Theo Dõi Đơn Hàng Trực Quan -->
+            <div class="bg-warmbg rounded-2xl p-5 border border-charcoal/10 mb-6 text-left">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-xs font-extrabold uppercase text-charcoal/60">Trạng thái trực tiếp</span>
+                    <span id="tracking-eta" class="text-xs font-extrabold text-chili bg-chili-light px-2.5 py-1 rounded-full">
+                        Dự kiến: 18 phút nữa
+                    </span>
+                </div>
+
+                <!-- 3 Bước Theo Dõi -->
+                <div class="relative flex justify-between items-start">
+                    <!-- Đường nối nền -->
+                    <div class="absolute top-5 left-8 right-8 h-1.5 bg-charcoal/10 rounded-full">
+                        <div id="tracking-progress-line" class="h-full bg-gradient-to-r from-chili to-flame rounded-full transition-all duration-700" style="width: 15%"></div>
+                    </div>
+
+                    <!-- Bước 1 -->
+                    <div class="relative z-10 flex flex-col items-center text-center w-1/3">
+                        <div id="step-1-icon" class="w-10 h-10 rounded-full bg-chili text-white flex items-center justify-center shadow-md ring-4 ring-chili-light transition-all">
+                            <i class="fa-solid fa-fire-burner text-sm"></i>
+                        </div>
+                        <span class="font-display font-bold text-xs text-charcoal mt-2">Đang chuẩn bị bếp</span>
+                        <span class="text-[10px] text-charcoal/55">Nướng thịt & chiên gà</span>
+                    </div>
+
+                    <!-- Bước 2 -->
+                    <div class="relative z-10 flex flex-col items-center text-center w-1/3">
+                        <div id="step-2-icon" class="w-10 h-10 rounded-full bg-white border-2 border-charcoal/20 text-charcoal/40 flex items-center justify-center transition-all">
+                            <i class="fa-solid fa-motorcycle text-sm"></i>
+                        </div>
+                        <span id="step-2-label" class="font-display font-bold text-xs text-charcoal/50 mt-2">Đang giao</span>
+                        <span class="text-[10px] text-charcoal/45">Shipper giữ nhiệt</span>
+                    </div>
+
+                    <!-- Bước 3 -->
+                    <div class="relative z-10 flex flex-col items-center text-center w-1/3">
+                        <div id="step-3-icon" class="w-10 h-10 rounded-full bg-white border-2 border-charcoal/20 text-charcoal/40 flex items-center justify-center transition-all">
+                            <i class="fa-solid fa-box-open text-sm"></i>
+                        </div>
+                        <span id="step-3-label" class="font-display font-bold text-xs text-charcoal/50 mt-2">Hoàn tất</span>
+                        <span class="text-[10px] text-charcoal/45">Chúc ngon miệng!</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="closeTrackingModal()" class="rush-btn flex-1 py-3.5 rounded-2xl bg-charcoal hover:bg-chili text-white font-display font-bold text-sm">
+                    Tiếp Tục Khám Phá
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Container Thông Báo Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ========================================== -->
+    <!-- 9. JAVASCRIPT ĐIỀU KHIỂN TOÀN BỘ ỨNG DỤNG  -->
+    <!-- ========================================== -->
+    <script>
+        // ------------------------------------------
+        // A. DỮ LIỆU THỰC ĐƠN (MENU ITEMS VỚI SVG RIÊNG)
+        // ------------------------------------------
+        const MENU_DATA = [
+            {
+                id: 'm1',
+                name: 'Burger Bò Phô Mai Đôi',
+                category: 'burger',
+                price: 69000,
+                badge: 'Bán chạy',
+                badgeColor: 'bg-chili text-white',
+                desc: '2 lớp bò Úc nướng lửa hồng, phô mai Cheddar tan chảy gấp đôi và sốt đặc biệt.',
+                emoji: '🍔',
+                svgType: 'double-burger'
+            },
+            {
+                id: 'm2',
+                name: 'Burger Gà Giòn Cay Xé Lưỡi',
+                category: 'burger',
+                price: 59000,
+                badge: 'Cay nồng',
+                badgeColor: 'bg-flame text-white',
+                desc: 'Phi lê đùi gà chiên giòn rụm tẩm sốt ớt Hàn Quốc, xà lách giòn và mayo tỏi.',
+                emoji: '🌶️',
+                svgType: 'spicy-burger'
+            },
+            {
+                id: 'm3',
+                name: 'Burger Bò Bacon Xông Khói',
+                category: 'burger',
+                price: 75000,
+                badge: 'Mới',
+                badgeColor: 'bg-cheese text-charcoal',
+                desc: 'Bò nướng kết hợp thịt ba chỉ xông khói áp chảo giòn, hành tây caramel & sốt BBQ.',
+                emoji: '🥓',
+                svgType: 'bacon-burger'
+            },
+            {
+                id: 'm4',
+                name: 'Gà Rán Giòn Truyền Thống (2 Miếng)',
+                category: 'chicken',
+                price: 68000,
+                badge: 'Bán chạy',
+                badgeColor: 'bg-chili text-white',
+                desc: 'Lớp vỏ vảy rồng giòn tan vàng ruộm, thịt gà bên trong mềm mọng giữ trọn vị ngọt.',
+                emoji: '🍗',
+                svgType: 'crispy-chicken'
+            },
+            {
+                id: 'm5',
+                name: 'Cánh Gà Sốt Phô Mai Cay (6 Cái)',
+                category: 'chicken',
+                price: 79000,
+                badge: 'Cay nồng',
+                badgeColor: 'bg-flame text-white',
+                desc: 'Cánh gà chiên giòn phủ đẫm sốt phô mai Cheddar béo ngậy hòa quyện ớt bột cay.',
+                emoji: '🔥',
+                svgType: 'spicy-wings'
+            },
+            {
+                id: 'm6',
+                name: 'Khoai Tây Lắc Phô Mai Tuyết',
+                category: 'sides',
+                price: 35000,
+                badge: 'Bán chạy',
+                badgeColor: 'bg-chili text-white',
+                desc: 'Khoai tây cọng lớn chiên giòn vàng, lắc đều bột phô mai nhập khẩu thơm lừng.',
+                emoji: '🍟',
+                svgType: 'fries'
+            },
+            {
+                id: 'm7',
+                name: 'Gà Viên Popcorn & Phô Mai Que',
+                category: 'sides',
+                price: 45000,
+                badge: 'Mới',
+                badgeColor: 'bg-cheese text-charcoal',
+                desc: 'Gà viên giòn rụm ăn kèm 3 thanh phô mai Mozzarella kéo sợi siêu dài.',
+                emoji: '🧀',
+                svgType: 'popcorn-cheese'
+            },
+            {
+                id: 'm8',
+                name: 'Trà Chanh Dây Nhiệt Đới & Kem Vani',
+                category: 'drinks',
+                price: 29000,
+                badge: 'Giải nhiệt',
+                badgeColor: 'bg-charcoal text-cheese',
+                desc: 'Trà chanh dây tươi chua ngọt sảng khoái đánh bay dầu mỡ tức thì.',
+                emoji: '🥤',
+                svgType: 'drink'
+            }
+        ];
+
+        // Hàm tạo SVG minh họa riêng biệt cho từng loại món ăn
+        function getItemSVG(type) {
+            switch (type) {
+                case 'double-burger':
+                    return `
+                        <svg class="w-32 h-28" viewBox="0 0 160 140" fill="none">
+                            <ellipse cx="80" cy="128" rx="52" ry="7" fill="#1E1B18" fill-opacity="0.12"/>
+                            <path d="M34 106 H126 C126 117 118 122 106 122 H54 C42 122 34 117 34 106 Z" fill="#E08E36"/>
+                            <rect x="30" y="92" width="100" height="14" rx="7" fill="#4E2719"/>
+                            <path d="M32 90 H128 L115 102 L100 92 L80 104 L60 92 L45 102 L32 90 Z" fill="#FFB800"/>
+                            <rect x="32" y="76" width="96" height="14" rx="7" fill="#5C2E1E"/>
+                            <path d="M28 70 Q45 62 62 70 Q80 78 98 70 Q116 62 132 70 Q126 78 112 76 Q96 82 80 76 Q64 82 48 76 Q34 78 28 70 Z" fill="#40C057"/>
+                            <path d="M34 66 C34 36 55 24 80 24 C105 24 126 36 126 66 Z" fill="#F59F45"/>
+                            <ellipse cx="64" cy="40" rx="3" ry="1.5" fill="#FFF8E1"/>
+                            <ellipse cx="84" cy="36" rx="3" ry="1.5" fill="#FFF8E1"/>
+                            <ellipse cx="102" cy="43" rx="3" ry="1.5" fill="#FFF8E1"/>
+                        </svg>`;
+                case 'spicy-burger':
+                    return `
+                        <svg class="w-32 h-28" viewBox="0 0 160 140" fill="none">
+                            <ellipse cx="80" cy="128" rx="52" ry="7" fill="#1E1B18" fill-opacity="0.12"/>
+                            <path d="M34 106 H126 C126 117 118 122 106 122 H54 C42 122 34 117 34 106 Z" fill="#D97706"/>
+                            <path d="M28 86 Q45 78 62 86 Q80 94 98 86 Q116 78 132 86 L128 104 H32 Z" fill="#FF6B00"/>
+                            <path d="M32 86 H128 L110 98 L80 88 L50 98 L32 86 Z" fill="#FF3B30"/>
+                            <rect x="36" y="74" width="88" height="10" rx="5" fill="#FF3B30"/>
+                            <path d="M34 72 C34 40 55 26 80 26 C105 26 126 40 126 72 Z" fill="#E8590C"/>
+                            <ellipse cx="70" cy="42" rx="3" ry="1.5" fill="#FFF8E1"/>
+                            <ellipse cx="92" cy="44" rx="3" ry="1.5" fill="#FFF8E1"/>
+                        </svg>`;
+                case 'bacon-burger':
+                    return `
+                        <svg class="w-32 h-28" viewBox="0 0 160 140" fill="none">
+                            <ellipse cx="80" cy="128" rx="52" ry="7" fill="#1E1B18" fill-opacity="0.12"/>
+                            <path d="M34 106 H126 C126 117 118 122 106 122 H54 C42 122 34 117 34 106 Z" fill="#E08E36"/>
+                            <rect x="30" y="90" width="100" height="16" rx="8" fill="#4E2719"/>
+                            <path d="M26 80 Q55 72 80 80 T134 80 L130 90 Q105 90 80 90 T26 88 Z" fill="#C92A2A"/>
+                            <path d="M34 76 H126 L108 88 L80 78 L52 88 L34 76 Z" fill="#FFB800"/>
+                            <path d="M34 74 C34 42 55 28 80 28 C105 28 126 42 126 74 Z" fill="#F59F45"/>
+                        </svg>`;
+                case 'crispy-chicken':
+                case 'spicy-wings':
+                    return `
+                        <svg class="w-32 h-28" viewBox="0 0 160 140" fill="none">
+                            <ellipse cx="80" cy="126" rx="48" ry="7" fill="#1E1B18" fill-opacity="0.12"/>
+                            <!-- Xương đùi gà -->
+                            <rect x="96" y="34" width="28" height="12" rx="6" transform="rotate(-35 96 34)" fill="#FFF8E1"/>
+                            <circle cx="122" cy="24" r="6" fill="#FFF8E1"/>
+                            <circle cx="128" cy="31" r="6" fill="#FFF8E1"/>
+                            <!-- Thân đùi gà chiên giòn -->
+                            <path d="M42 96 C28 82 34 56 56 46 C76 36 102 44 108 62 C114 80 96 104 74 108 C58 111 48 102 42 96 Z" fill="${type === 'spicy-wings' ? '#FF3B30' : '#FF8C00'}"/>
+                            <circle cx="58" cy="70" r="14" fill="${type === 'spicy-wings' ? '#FF6B00' : '#FFB800'}" opacity="0.5"/>
+                            <circle cx="80" cy="84" r="12" fill="${type === 'spicy-wings' ? '#D9261C' : '#E07A00'}" opacity="0.4"/>
+                        </svg>`;
+                case 'fries':
+                case 'popcorn-cheese':
+                    return `
+                        <svg class="w-32 h-28" viewBox="0 0 160 140" fill="none">
+                            <ellipse cx="80" cy="128" rx="42" ry="6" fill="#1E1B18" fill-opacity="0.12"/>
+                            <!-- Que khoai tây vàng -->
+                            <rect x="48" y="24" width="11" height="58" rx="4" transform="rotate(-12 48 24)" fill="#FFB800"/>
+                            <rect x="64" y="18" width="11" height="62" rx="4" transform="rotate(-4 64 18)" fill="#FFD43B"/>
+                            <rect x="80" y="16" width="11" height="64" rx="4" fill="#FFB800"/>
+                            <rect x="96" y="20" width="11" height="60" rx="4" transform="rotate(8 96 20)" fill="#FFD43B"/>
+                            <rect x="108" y="28" width="11" height="54" rx="4" transform="rotate(16 108 28)" fill="#F59F00"/>
+                            <!-- Hộp đỏ BiteRush -->
+                            <path d="M42 62 Q80 76 118 62 L110 120 H50 Z" fill="#FF3B30"/>
+                            <circle cx="80" cy="92" r="12" fill="#FFB800"/>
+                        </svg>`;
+                default:
+                    return `
+                        <svg class="w-32 h-28" viewBox="0 0 160 140" fill="none">
+                            <ellipse cx="80" cy="128" rx="36" ry="6" fill="#1E1B18" fill-opacity="0.12"/>
+                            <!-- Ống hút -->
+                            <path d="M84 44 L98 14 L112 18" stroke="#FF3B30" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Ly nước -->
+                            <path d="M52 46 H108 L100 120 H60 Z" fill="#FFB800"/>
+                            <path d="M55 70 H105 L102 96 H58 Z" fill="#FF6B00" opacity="0.6"/>
+                            <!-- Nắp vòm -->
+                            <path d="M48 46 C48 28 112 28 112 46 Z" fill="#FFF8E1" stroke="#E5E7EB" stroke-width="2"/>
+                            <rect x="46" y="44" width="68" height="6" rx="3" fill="#FF3B30"/>
+                        </svg>`;
+            }
+        }
+
+        // ------------------------------------------
+        // B. DỮ LIỆU XƯỞNG TỰ MIX BURGER
+        // ------------------------------------------
+        const BUN_OPTIONS = [
+            { id: 'sesame', name: 'Bánh Mè Truyền Thống', price: 15000, topColor: '#F59F45', bottomColor: '#E08E36', hasSesame: true },
+            { id: 'brioche', name: 'Bánh Brioche Bơ Vàng', price: 20000, topColor: '#FFB800', bottomColor: '#E09F00', hasSesame: false },
+            { id: 'charcoal', name: 'Bánh Than Tre Đen', price: 22000, topColor: '#2B2825', bottomColor: '#1E1B18', hasSesame: true }
+        ];
+
+        const PATTY_OPTIONS = [
+            { id: 'beef-1', name: '1 Lớp Bò Nướng Lửa', price: 30000, count: 1, color: '#4E2719' },
+            { id: 'beef-2', name: '2 Lớp Bò Nướng Đôi', price: 52000, count: 2, color: '#4E2719' },
+            { id: 'crispy-chicken', name: 'Gà Giòn Cay Khổng Lồ', price: 32000, count: 1, color: '#FF7B00' }
+        ];
+
+        const BURGER_TOPPINGS = [
+            { id: 'cheddar', name: 'Phô Mai Cheddar Tan Chảy', price: 10000, icon: '🧀' },
+            { id: 'bacon', name: 'Thịt Xông Khói Giòn', price: 12000, icon: '🥓' },
+            { id: 'egg', name: 'Trứng Ốp La Lòng Đào', price: 10000, icon: '🍳' },
+            { id: 'veggies', name: 'Xà Lách & Cà Chua Tươi', price: 5000, icon: '🥬' },
+            { id: 'onion', name: 'Hành Tây Chiên Giòn', price: 7000, icon: '🧅' }
+        ];
+
+        const SAUCE_OPTIONS = [
+            { id: 'cheese-spicy', name: 'Sốt Phô Mai Cay', price: 5000, color: '#FF6B00' },
+            { id: 'bbq-smoke', name: 'Sốt BBQ Khói Đậm', price: 5000, color: '#5C1916' },
+            { id: 'truffle-mayo', name: 'Sốt Mayo Nấm Truffle', price: 8000, color: '#FFF3BF' }
+        ];
+
+        let burgerBuild = {
+            bun: 'sesame',
+            patty: 'beef-1',
+            toppings: ['cheddar', 'veggies'],
+            sauce: 'cheese-spicy'
+        };
+
+        // ------------------------------------------
+        // C. TRẠNG THÁI GIỎ HÀNG & MÃ GIẢM GIÁ
+        // ------------------------------------------
+        let cart = [];
+        let appliedPromo = null; // { code: 'BITERUSH30', discountPercent: 0.3 }
+        let currentCategory = 'all';
+        let currentSearch = '';
+        let trackingInterval = null;
+
+        const PROMO_CODES = {
+            'BITERUSH30': { percent: 0.30, label: 'Giảm 30% Đơn Đầu' },
+            'RUSH20': { percent: 0.20, label: 'Giảm 20% Siêu Tốc' },
+            'BURGER15': { percent: 0.15, label: 'Giảm 15% Tín Đồ Burger' }
+        };
+
+        function formatMoney(num) {
+            return Math.round(num).toLocaleString('vi-VN') + '₫';
+        }
+
+        // ------------------------------------------
+        // D. ĐỒNG HỒ ĐẾM NGƯỢC FLASH DEALS
+        // ------------------------------------------
+        function startCountdown() {
+            let totalSeconds = 2 * 3600 + 45 * 60 + 19; // 02:45:19
+            setInterval(() => {
+                if (totalSeconds <= 0) totalSeconds = 3 * 3600;
+                totalSeconds--;
+                const h = Math.floor(totalSeconds / 3600);
+                const m = Math.floor((totalSeconds % 3600) / 60);
+                const s = totalSeconds % 60;
+
+                document.getElementById('timer-hours').textContent = String(h).padStart(2, '0');
+                document.getElementById('timer-minutes').textContent = String(m).padStart(2, '0');
+                document.getElementById('timer-seconds').textContent = String(s).padStart(2, '0');
+            }, 1000);
+        }
+
+        // ------------------------------------------
+        // E. RENDER THỰC ĐƠN, LỌC & TÌM KIẾM
+        // ------------------------------------------
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const emptyState = document.getElementById('empty-search-state');
+
+            const filtered = MENU_DATA.filter(item => {
+                const matchCat = currentCategory === 'all' || item.category === currentCategory;
+                const keyword = currentSearch.trim().toLowerCase();
+                const matchText = !keyword || 
+                    item.name.toLowerCase().includes(keyword) || 
+                    item.desc.toLowerCase().includes(keyword);
+                return matchCat && matchText;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-3xl p-5 card-shadow border border-charcoal/5 hover:border-chili/30 transition-all flex flex-col justify-between group animate-pop">
+                    <div>
+                        <div class="bg-gradient-to-b from-warmbg to-cheese-light/50 rounded-2xl h-40 flex items-center justify-center relative mb-4 overflow-hidden">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg ${item.badgeColor} font-display font-extrabold text-[11px] uppercase tracking-wide shadow-sm">
+                                ${item.badge}
+                            </span>
+                            <div class="group-hover:scale-110 group-hover:-rotate-2 transition-transform duration-300">
+                                ${getItemSVG(item.svgType)}
+                            </div>
+                        </div>
+
+                        <h3 class="font-display font-extrabold text-lg text-charcoal leading-snug mb-1.5 group-hover:text-chili transition-colors">
+                            ${item.name}
+                        </h3>
+                        <p class="text-xs text-charcoal/65 font-medium leading-relaxed mb-4">
+                            ${item.desc}
+                        </p>
+                    </div>
+
+                    <div class="pt-3 border-t border-charcoal/10 flex items-center justify-between">
+                        <span class="font-display font-black text-xl text-chili">
+                            ${formatMoney(item.price)}
+                        </span>
+                        <button onclick="quickAddItem('${item.id}', '${item.name}', ${item.price}, '${item.emoji}', 'Phần tiêu chuẩn')" class="rush-btn px-4 py-2.5 rounded-xl bg-chili-light hover:bg-chili text-chili hover:text-white font-display font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Thêm</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Gắn sự kiện click nút danh mục
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat-btn').forEach(b => {
+                    b.classList.remove('bg-chili', 'text-white', 'shadow-md', 'shadow-chili/25');
+                    b.classList.add('bg-warmbg', 'text-charcoal');
+                });
+                btn.classList.remove('bg-warmbg', 'text-charcoal');
+                btn.classList.add('bg-chili', 'text-white', 'shadow-md', 'shadow-chili/25');
+                currentCategory = btn.dataset.cat;
+                renderMenu();
+            });
+        });
+
+        // Đồng bộ tìm kiếm giữa Navbar, Mobile và Menu
+        function syncSearch(val) {
+            currentSearch = val;
+            document.getElementById('navbar-search').value = val;
+            document.getElementById('mobile-search').value = val;
+            document.getElementById('menu-search-input').value = val;
+
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (val.trim().length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderMenu();
+        }
+
+        function resetMenuFilters() {
+            currentCategory = 'all';
+            syncSearch('');
+            document.querySelectorAll('.cat-btn').forEach((b, i) => {
+                if (i === 0) {
+                    b.classList.add('bg-chili', 'text-white', 'shadow-md', 'shadow-chili/25');
+                    b.classList.remove('bg-warmbg', 'text-charcoal');
+                } else {
+                    b.classList.remove('bg-chili', 'text-white', 'shadow-md', 'shadow-chili/25');
+                    b.classList.add('bg-warmbg', 'text-charcoal');
+                }
+            });
+            renderMenu();
+        }
+
+        // ------------------------------------------
+        // F. XƯỞNG TỰ MIX BURGER (RENDER & SVG ĐỘNG)
+        // ------------------------------------------
+        function renderBurgerBuilderUI() {
+            // 1. Vỏ bánh
+            document.getElementById('bun-options').innerHTML = BUN_OPTIONS.map(b => `
+                <button onclick="selectBun('${b.id}')" class="p-3.5 rounded-2xl border-2 text-left transition-all ${
+                    burgerBuild.bun === b.id 
+                    ? 'border-cheese bg-cheese-light/70 shadow-sm' 
+                    : 'border-charcoal/10 bg-warmbg hover:border-cheese'
+                }">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="w-4 h-4 rounded-full border border-black/10" style="background-color: ${b.topColor}"></span>
+                        <span class="font-display font-bold text-xs sm:text-sm text-charcoal">${b.name}</span>
+                    </div>
+                    <div class="text-xs font-extrabold text-flame">+${formatMoney(b.price)}</div>
+                </button>
+            `).join('');
+
+            // 2. Nhân thịt
+            document.getElementById('patty-options').innerHTML = PATTY_OPTIONS.map(p => `
+                <button onclick="selectPatty('${p.id}')" class="p-3.5 rounded-2xl border-2 text-left transition-all ${
+                    burgerBuild.patty === p.id 
+                    ? 'border-chili bg-chili-light/60 shadow-sm' 
+                    : 'border-charcoal/10 bg-warmbg hover:border-chili/50'
+                }">
+                    <div class="font-display font-bold text-xs sm:text-sm text-charcoal mb-1">${p.name}</div>
+                    <div class="text-xs font-extrabold text-chili">+${formatMoney(p.price)}</div>
+                </button>
+            `).join('');
+
+            // 3. Topping & Phô mai
+            document.getElementById('burger-topping-options').innerHTML = BURGER_TOPPINGS.map(t => {
+                const active = burgerBuild.toppings.includes(t.id);
+                return `
+                    <button onclick="toggleBurgerTopping('${t.id}')" class="p-3.5 rounded-2xl border-2 text-left transition-all flex items-center justify-between ${
+                        active 
+                        ? 'border-flame bg-flame-light/70 shadow-sm' 
+                        : 'border-charcoal/10 bg-warmbg hover:border-flame/50'
+                    }">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-lg">${t.icon}</span>
+                            <div>
+                                <div class="font-display font-bold text-xs sm:text-sm text-charcoal">${t.name}</div>
+                                <div class="text-xs font-extrabold text-flame">+${formatMoney(t.price)}</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid ${active ? 'fa-square-check text-flame text-lg' : 'fa-square text-charcoal/20 text-lg'}"></i>
+                    </button>
+                `;
+            }).join('');
+
+            // 4. Sốt đặc biệt
+            document.getElementById('sauce-options').innerHTML = SAUCE_OPTIONS.map(s => `
+                <button onclick="selectSauce('${s.id}')" class="p-3.5 rounded-2xl border-2 text-left transition-all ${
+                    burgerBuild.sauce === s.id 
+                    ? 'border-charcoal bg-charcoal text-white shadow-sm' 
+                    : 'border-charcoal/10 bg-warmbg text-charcoal hover:border-charcoal/40'
+                }">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="w-3.5 h-3.5 rounded-full border border-white/30" style="background-color: ${s.color}"></span>
+                        <span class="font-display font-bold text-xs sm:text-sm">${s.name}</span>
+                    </div>
+                    <div class="text-xs font-extrabold ${burgerBuild.sauce === s.id ? 'text-cheese' : 'text-charcoal/60'}">+${formatMoney(s.price)}</div>
+                </button>
+            `).join('');
+
+            updateBurgerSVGAndPrice();
+        }
+
+        function selectBun(id) { burgerBuild.bun = id; renderBurgerBuilderUI(); }
+        function selectPatty(id) { burgerBuild.patty = id; renderBurgerBuilderUI(); }
+        function selectSauce(id) { burgerBuild.sauce = id; renderBurgerBuilderUI(); }
+        function toggleBurgerTopping(id) {
+            const idx = burgerBuild.toppings.indexOf(id);
+            if (idx > -1) burgerBuild.toppings.splice(idx, 1);
+            else burgerBuild.toppings.push(id);
+            renderBurgerBuilderUI();
+        }
+
+        function resetBurgerBuilder() {
+            burgerBuild = {
+                bun: 'sesame',
+                patty: 'beef-1',
+                toppings: ['cheddar', 'veggies'],
+                sauce: 'cheese-spicy'
+            };
+            renderBurgerBuilderUI();
+            showToast('Đã khôi phục cấu hình Burger tiêu chuẩn!');
+        }
+
+        // Vẽ chiếc Burger xếp tầng động từ dưới lên trên
+        function updateBurgerSVGAndPrice() {
+            const bunObj = BUN_OPTIONS.find(b => b.id === burgerBuild.bun);
+            const pattyObj = PATTY_OPTIONS.find(p => p.id === burgerBuild.patty);
+            const sauceObj = SAUCE_OPTIONS.find(s => s.id === burgerBuild.sauce);
+
+            let layersSVG = `<ellipse cx="170" cy="336" rx="108" ry="12" fill="#1E1B18" fill-opacity="0.16"/>`;
+            let currentY = 300; // Bắt đầu vẽ từ đế bánh dưới lên trên
+
+            // 1. Đế bánh dưới
+            layersSVG += `
+                <path d="M74 ${currentY} H266 C266 ${currentY + 22} 250 ${currentY + 30} 228 ${currentY + 30} H112 C90 ${currentY + 30} 74 ${currentY + 22} 74 ${currentY} Z" fill="${bunObj.bottomColor}"/>
+            `;
+
+            // 2. Nhân thịt (1 hoặc 2 lớp)
+            for (let i = 0; i < pattyObj.count; i++) {
+                currentY -= 26;
+                layersSVG += `
+                    <rect x="68" y="${currentY}" width="204" height="26" rx="13" fill="${pattyObj.color}"/>
+                    <path d="M90 ${currentY + 5} L106 ${currentY + 21} M140 ${currentY + 5} L156 ${currentY + 21} M190 ${currentY + 5} L206 ${currentY + 21} M236 ${currentY + 5} L252 ${currentY + 21}" stroke="#1E1B18" stroke-opacity="0.35" stroke-width="3.5" stroke-linecap="round"/>
+                `;
+                // Nếu chọn phô mai Cheddar, phủ phô mai lên trên lớp thịt
+                if (burgerBuild.toppings.includes('cheddar')) {
+                    layersSVG += `
+                        <path d="M70 ${currentY - 2} H270 L250 ${currentY + 18} L222 ${currentY + 3} L190 ${currentY + 22} L160 ${currentY + 3} L128 ${currentY + 20} L96 ${currentY + 3} L70 ${currentY - 2} Z" fill="#FFB800"/>
+                    `;
+                }
+            }
+
+            // 3. Hành tây chiên giòn
+            if (burgerBuild.toppings.includes('onion')) {
+                currentY -= 12;
+                layersSVG += `
+                    <rect x="82" y="${currentY}" width="75" height="11" rx="5.5" fill="#E9D8FD" stroke="#9F7AEA" stroke-width="2"/>
+                    <rect x="180" y="${currentY}" width="75" height="11" rx="5.5" fill="#E9D8FD" stroke="#9F7AEA" stroke-width="2"/>
+                `;
+            }
+
+            // 4. Thịt xông khói giòn (Bacon)
+            if (burgerBuild.toppings.includes('bacon')) {
+                currentY -= 13;
+                layersSVG += `
+                    <path d="M64 ${currentY + 4} Q98 ${currentY - 6} 132 ${currentY + 4} T200 ${currentY + 4} T276 ${currentY + 4} L272 ${currentY + 14} Q238 ${currentY + 14} 204 ${currentY + 14} T136 ${currentY + 14} T64 ${currentY + 12} Z" fill="#C92A2A"/>
+                    <path d="M74 ${currentY + 8} Q108 ${currentY} 142 ${currentY + 8} T210 ${currentY + 8}" stroke="#FFA8A8" stroke-width="2.5" stroke-linecap="round"/>
+                `;
+            }
+
+            // 5. Trứng ốp la lòng đào
+            if (burgerBuild.toppings.includes('egg')) {
+                currentY -= 14;
+                layersSVG += `
+                    <path d="M76 ${currentY + 8} Q115 ${currentY - 2} 170 ${currentY + 2} Q225 ${currentY - 2} 264 ${currentY + 8} Q260 ${currentY + 16} 170 ${currentY + 16} Q80 ${currentY + 16} 76 ${currentY + 8} Z" fill="#FFFFFF"/>
+                    <ellipse cx="170" cy="${currentY + 5}" rx="28" ry="9" fill="#FFB800"/>
+                `;
+            }
+
+            // 6. Xà lách & Cà chua tươi
+            if (burgerBuild.toppings.includes('veggies')) {
+                currentY -= 14;
+                layersSVG += `
+                    <rect x="80" y="${currentY}" width="84" height="13" rx="6.5" fill="#FF3B30"/>
+                    <rect x="176" y="${currentY}" width="84" height="13" rx="6.5" fill="#FF3B30"/>
+                `;
+                currentY -= 12;
+                layersSVG += `
+                    <path d="M60 ${currentY + 6} Q78 ${currentY - 6} 96 ${currentY + 6} Q114 ${currentY + 18} 132 ${currentY + 6} Q150 ${currentY - 6} 168 ${currentY + 6} Q186 ${currentY + 18} 204 ${currentY + 6} Q222 ${currentY - 6} 240 ${currentY + 6} Q258 ${currentY + 18} 278 ${currentY + 6} Q270 ${currentY + 20} 248 ${currentY + 16} Q226 ${currentY + 24} 204 ${currentY + 16} Q182 ${currentY + 24} 160 ${currentY + 16} Q138 ${currentY + 24} 116 ${currentY + 16} Q94 ${currentY + 24} 72 ${currentY + 16} Z" fill="#40C057"/>
+                `;
+            }
+
+            // 7. Lớp sốt đặc biệt chảy tràn dưới vỏ bánh trên
+            currentY -= 9;
+            layersSVG += `
+                <path d="M76 ${currentY} H264 Q256 ${currentY + 14} 240 ${currentY + 8} Q222 ${currentY + 18} 202 ${currentY + 8} Q180 ${currentY + 16} 160 ${currentY + 8} Q136 ${currentY + 18} 114 ${currentY + 8} Q92 ${currentY + 15} 76 ${currentY} Z" fill="${sauceObj.color}"/>
+            `;
+
+            // 8. Vỏ bánh trên (Crown Bun)
+            const bunTopHeight = 76;
+            const bunBaseY = currentY + 2;
+            layersSVG += `
+                <path d="M74 ${bunBaseY} C74 ${bunBaseY - bunTopHeight} 116 ${bunBaseY - bunTopHeight - 14} 170 ${bunBaseY - bunTopHeight - 14} C224 ${bunBaseY - bunTopHeight - 14} 266 ${bunBaseY - bunTopHeight} 266 ${bunBaseY} Z" fill="${bunObj.topColor}"/>
+                ${bunObj.hasSesame ? `
+                    <g fill="#FFF8E1">
+                        <ellipse cx="130" cy="${bunBaseY - 48}" rx="5" ry="2.5" transform="rotate(-20 130 ${bunBaseY - 48})"/>
+                        <ellipse cx="168" cy="${bunBaseY - 56}" rx="5" ry="2.5" transform="rotate(10 168 ${bunBaseY - 56})"/>
+                        <ellipse cx="206" cy="${bunBaseY - 48}" rx="5" ry="2.5" transform="rotate(25 206 ${bunBaseY - 48})"/>
+                        <ellipse cx="112" cy="${bunBaseY - 26}" rx="5" ry="2.5" transform="rotate(-30 112 ${bunBaseY - 26})"/>
+                        <ellipse cx="152" cy="${bunBaseY - 30}" rx="5" ry="2.5" transform="rotate(-8 152 ${bunBaseY - 30})"/>
+                        <ellipse cx="190" cy="${bunBaseY - 30}" rx="5" ry="2.5" transform="rotate(15 190 ${bunBaseY - 30})"/>
+                        <ellipse cx="228" cy="${bunBaseY - 25}" rx="5" ry="2.5" transform="rotate(30 228 ${bunBaseY - 25})"/>
+                    </g>
+                ` : ''}
+            `;
+
+            document.getElementById('builder-svg').innerHTML = layersSVG;
+
+            // Cập nhật tóm tắt chữ & tính giá
+            const toppingNames = burgerBuild.toppings.map(id => BURGER_TOPPINGS.find(t => t.id === id).name);
+            const toppingsPrice = burgerBuild.toppings.reduce((sum, id) => sum + BURGER_TOPPINGS.find(t => t.id === id).price, 0);
+            const totalPrice = bunObj.price + pattyObj.price + toppingsPrice + sauceObj.price;
+
+            document.getElementById('build-summary-bun').textContent = bunObj.name;
+            document.getElementById('build-summary-patty').textContent = pattyObj.name;
+            document.getElementById('build-summary-toppings').textContent = toppingNames.length ? toppingNames.join(', ') : 'Không thêm topping';
+            document.getElementById('build-summary-sauce').textContent = sauceObj.name;
+            document.getElementById('builder-total-price').textContent = formatMoney(totalPrice);
+        }
+
+        function addCustomBurgerToCart() {
+            const bunObj = BUN_OPTIONS.find(b => b.id === burgerBuild.bun);
+            const pattyObj = PATTY_OPTIONS.find(p => p.id === burgerBuild.patty);
+            const sauceObj = SAUCE_OPTIONS.find(s => s.id === burgerBuild.sauce);
+            const toppingNames = burgerBuild.toppings.map(id => BURGER_TOPPINGS.find(t => t.id === id).name);
+            const toppingsPrice = burgerBuild.toppings.reduce((sum, id) => sum + BURGER_TOPPINGS.find(t => t.id === id).price, 0);
+            const totalPrice = bunObj.price + pattyObj.price + toppingsPrice + sauceObj.price;
+
+            const details = `${bunObj.name} • ${pattyObj.name}${toppingNames.length ? ' • ' + toppingNames.join(', ') : ''} • ${sauceObj.name}`;
+
+            cart.push({
+                id: 'custom-burger-' + Date.now(),
+                name: 'Burger Tự Mix Khổng Lồ',
+                price: totalPrice,
+                qty: 1,
+                emoji: '🍔',
+                details: details
+            });
+
+            updateCartUI();
+            showToast('Đã thêm Burger Tự Mix vào giỏ hàng! 🔥');
+            toggleCart(true);
+        }
+
+        // ------------------------------------------
+        // G. QUẢN LÝ GIỎ HÀNG, MÃ GIẢM GIÁ & FREESHIP
+        // ------------------------------------------
+        function quickAddItem(id, name, price, emoji, details) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id, name, price, qty: 1, emoji, details });
+            }
+            updateCartUI();
+            showToast(`Đã thêm "${name}" vào giỏ!`);
+        }
+
+        function changeCartQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promo-code-input');
+            const code = input.value.trim().toUpperCase();
+            const msgEl = document.getElementById('promo-status-msg');
+
+            if (!code) {
+                msgEl.textContent = 'Vui lòng nhập mã giảm giá (Gợi ý: BITERUSH30)';
+                msgEl.className = 'text-xs font-bold mt-1.5 text-flame block';
+                return;
+            }
+
+            if (PROMO_CODES[code]) {
+                appliedPromo = { code, ...PROMO_CODES[code] };
+                msgEl.textContent = `✅ Đã áp dụng mã ${code} (${PROMO_CODES[code].label})`;
+                msgEl.className = 'text-xs font-bold mt-1.5 text-green-600 block';
+                updateCartUI();
+                showToast(`Áp dụng thành công mã ${code}!`);
+            } else {
+                appliedPromo = null;
+                msgEl.textContent = '❌ Mã giảm giá không hợp lệ. Hãy thử BITERUSH30!';
+                msgEl.className = 'text-xs font-bold mt-1.5 text-chili block';
+                updateCartUI();
+            }
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const discount = appliedPromo ? Math.round(subtotal * appliedPromo.percent) : 0;
+            const afterDiscount = Math.max(0, subtotal - discount);
+            const shipping = (subtotal === 0 || subtotal >= 150000) ? 0 : 20000;
+            const total = afterDiscount + shipping;
+            return { subtotal, discount, shipping, total };
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const { subtotal, discount, shipping, total } = calculateTotals();
+
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('cart-count-text').textContent = `${totalQty} món trong giỏ`;
+            document.getElementById('cart-subtotal').textContent = formatMoney(subtotal);
+            document.getElementById('cart-total').textContent = formatMoney(total);
+
+            // Cập nhật dòng giảm giá
+            const discountRow = document.getElementById('discount-row');
+            if (appliedPromo && subtotal > 0) {
+                discountRow.classList.remove('hidden');
+                discountRow.classList.add('flex');
+                document.getElementById('applied-code-label').textContent = appliedPromo.code;
+                document.getElementById('cart-discount').textContent = '-' + formatMoney(discount);
+            } else {
+                discountRow.classList.add('hidden');
+                discountRow.classList.remove('flex');
+            }
+
+            // Cập nhật phí ship & Thanh tiến trình Freeship 150k
+            const shippingEl = document.getElementById('cart-shipping');
+            const freeshipMsg = document.getElementById('freeship-msg');
+            const freeshipBar = document.getElementById('freeship-bar');
+            const freeshipPercent = document.getElementById('freeship-percent');
+
+            const progress = Math.min(100, Math.round((subtotal / 150000) * 100));
+            freeshipBar.style.width = progress + '%';
+            freeshipPercent.textContent = progress + '%';
+
+            if (subtotal >= 150000) {
+                shippingEl.textContent = 'Miễn phí';
+                shippingEl.className = 'font-bold text-green-600';
+                freeshipMsg.textContent = '🎉 Chúc mừng! Đơn hàng được Miễn Phí Giao Hàng!';
+            } else {
+                shippingEl.textContent = subtotal === 0 ? '0₫' : '20.000₫';
+                shippingEl.className = 'font-bold text-charcoal';
+                const remain = 150000 - subtotal;
+                freeshipMsg.textContent = `Mua thêm ${formatMoney(remain)} để được Freeship!`;
+            }
+
+            // Nút đặt hàng
+            document.getElementById('open-checkout-btn').disabled = cart.length === 0;
+
+            // Render danh sách món
+            const listEl = document.getElementById('cart-items-list');
+            if (cart.length === 0) {
+                listEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-20 h-20 rounded-full bg-cheese-light flex items-center justify-center text-4xl mb-3">
+                            🍔
+                        </div>
+                        <h4 class="font-display font-extrabold text-lg text-charcoal mb-1">Giỏ hàng đang trống</h4>
+                        <p class="text-xs text-charcoal/60 max-w-xs mb-5">
+                            Chiếc bụng đói đang réo gọi! Hãy chọn ngay burger nóng hổi hoặc gà rán giòn rụm nhé.
+                        </p>
+                        <button onclick="toggleCart(false)" class="px-5 py-2.5 rounded-xl bg-chili text-white font-display font-bold text-xs">
+                            Khám Phá Thực Đơn
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = cart.map((item, idx) => `
+                <div class="bg-white p-4 rounded-2xl border border-charcoal/10 shadow-sm flex items-start gap-3 animate-pop">
+                    <div class="w-11 h-11 rounded-xl bg-cheese-light flex items-center justify-center text-2xl shrink-0">
+                        ${item.emoji}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-start gap-2">
+                            <h4 class="font-display font-bold text-sm text-charcoal leading-tight">${item.name}</h4>
+                            <button onclick="removeCartItem(${idx})" class="text-charcoal/35 hover:text-chili p-0.5 transition-colors">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-charcoal/60 mt-0.5 line-clamp-2">${item.details}</p>
+                        <div class="flex justify-between items-center mt-2.5">
+                            <span class="font-display font-black text-sm text-chili">
+                                ${formatMoney(item.price * item.qty)}
+                            </span>
+                            <div class="flex items-center gap-2 bg-warmbg rounded-lg px-2 py-1 border border-charcoal/10">
+                                <button onclick="changeCartQty(${idx}, -1)" class="w-5 h-5 rounded bg-white hover:bg-chili-light text-charcoal font-bold text-xs flex items-center justify-center shadow-sm">-</button>
+                                <span class="font-extrabold text-xs w-4 text-center">${item.qty}</span>
+                                <button onclick="changeCartQty(${idx}, 1)" class="w-5 h-5 rounded bg-white hover:bg-cheese-light text-charcoal font-bold text-xs flex items-center justify-center shadow-sm">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart(open) {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // ------------------------------------------
+        // H. QUY TRÌNH THANH TOÁN & THEO DÕI ĐƠN HÀNG
+        // ------------------------------------------
+        function openCheckoutModal() {
+            if (cart.length === 0) return;
+            toggleCart(false);
+            const { total } = calculateTotals();
+            document.getElementById('modal-pay-total').textContent = formatMoney(total);
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const payment = document.querySelector('input[name="payment"]:checked').value;
+
+            // Tạo mã đơn ngẫu nhiên
+            const orderCode = 'BR' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('order-code-display').textContent = orderCode;
+            document.getElementById('order-customer-summary').textContent = 
+                `Giao tới ${name} (${address}) • Thanh toán: ${payment}`;
+
+            // Xóa giỏ hàng & đóng form thanh toán
+            cart = [];
+            appliedPromo = null;
+            document.getElementById('promo-code-input').value = '';
+            document.getElementById('promo-status-msg').classList.add('hidden');
+            document.getElementById('checkout-form').reset();
+            updateCartUI();
+            closeCheckoutModal();
+
+            // Hiển thị nút theo dõi đơn trên Navbar
+            const trackBtn = document.getElementById('header-track-btn');
+            trackBtn.classList.remove('hidden');
+            trackBtn.classList.add('inline-flex');
+
+            // Mở Modal Theo Dõi Đơn Hàng & Bắt đầu mô phỏng tiến trình
+            openOrderStatusModal();
+            startOrderTrackingSimulation();
+        }
+
+        function openOrderStatusModal() {
+            const modal = document.getElementById('order-tracking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTrackingModal() {
+            const modal = document.getElementById('order-tracking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Mô phỏng trạng thái đơn hàng tự động chuyển bước sinh động
+        function startOrderTrackingSimulation() {
+            if (trackingInterval) clearInterval(trackingInterval);
+
+            const line = document.getElementById('tracking-progress-line');
+            const eta = document.getElementById('tracking-eta');
+            const step2Icon = document.getElementById('step-2-icon');
+            const step2Label = document.getElementById('step-2-label');
+            const step3Icon = document.getElementById('step-3-icon');
+            const step3Label = document.getElementById('step-3-label');
+
+            // Reset về Bước 1: Đang chuẩn bị bếp
+            line.style.width = '18%';
+            eta.textContent = 'Dự kiến: 18 phút nữa';
+            step2Icon.className = 'w-10 h-10 rounded-full bg-white border-2 border-charcoal/20 text-charcoal/40 flex items-center justify-center transition-all';
+            step2Label.className = 'font-display font-bold text-xs text-charcoal/50 mt-2';
+            step3Icon.className = 'w-10 h-10 rounded-full bg-white border-2 border-charcoal/20 text-charcoal/40 flex items-center justify-center transition-all';
+            step3Label.className = 'font-display font-bold text-xs text-charcoal/50 mt-2';
+
+            let stage = 1;
+            trackingInterval = setInterval(() => {
+                stage++;
+                if (stage === 2) {
+                    // Bước 2: Đang giao hàng
+                    line.style.width = '55%';
+                    eta.textContent = 'Shipper đang trên đường (8 phút)';
+                    step2Icon.className = 'w-10 h-10 rounded-full bg-flame text-white flex items-center justify-center shadow-md ring-4 ring-flame-light transition-all';
+                    step2Label.className = 'font-display font-bold text-xs text-charcoal mt-2';
+                    showToast('🛵 Shipper BiteRush đã nhận món nóng hổi và đang giao đến bạn!');
+                } else if (stage === 3) {
+                    // Bước 3: Hoàn tất
+                    line.style.width = '100%';
+                    eta.textContent = 'Đã giao thành công!';
+                    eta.className = 'text-xs font-extrabold text-green-700 bg-green-100 px-2.5 py-1 rounded-full';
+                    step3Icon.className = 'w-10 h-10 rounded-full bg-green-600 text-white flex items-center justify-center shadow-md ring-4 ring-green-100 transition-all';
+                    step3Label.className = 'font-display font-bold text-xs text-green-700 mt-2';
+                    showToast('🎉 Đơn hàng đã giao hoàn tất! Chúc bạn ngon miệng!');
+                    clearInterval(trackingInterval);
+                }
+            }, 4500);
+        }
+
+        // Hệ thống thông báo Toast góc màn hình
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-charcoal text-white border-l-4 border-cheese px-4 py-3 rounded-xl shadow-2xl font-display font-bold text-xs sm:text-sm flex items-center gap-2.5 animate-pop pointer-events-auto max-w-xs sm:max-w-sm';
+            toast.innerHTML = `<span class="text-base">🍔</span><span>${msg}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 2600);
+        }
+
+        // Khởi chạy toàn bộ ứng dụng khi DOM sẵn sàng
+        window.addEventListener('DOMContentLoaded', () => {
+            startCountdown();
+            renderMenu();
+            renderBurgerBuilderUI();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
